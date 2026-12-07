@@ -1,0 +1,9 @@
+{
+  "name": "monitoring-kinerja-toko-j399",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dashboard Monitoring Kinerja Toko J399 Informa Kendari: halaman statis + fungsi API ke Redis (Upstash).",
+  "scripts": {
+    "dev": "node dev-server.js"
+  }
+}

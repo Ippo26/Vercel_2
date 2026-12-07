@@ -1,0 +1,43 @@
+/* Warna dan dasar halaman untuk versi mandiri (di claude.ai nilai ini disediakan oleh platform). */
+:root{
+  color-scheme:light;
+  --color-fg:#1b1a17;--color-fg-muted:#625f57;--color-bg:#ffffff;--color-panel:#faf9f6;--color-border-line:#e4e1da;
+  --color-ok:#1c8a50;--color-warn:#b87d08;--color-bad:#c63a30;
+  --font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif;
+  --cds-font-size-caption:12px;--cds-font-size-body:14px;--cds-font-size-heading:17px;--cds-font-size-title:24px;--cds-font-weight-medium:500;
+  --cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:20px;--cds-gap-xl:32px;--cds-pad-md:14px;--cds-pad-lg:20px;--cds-radius:8px;
+  --cds-text-secondary:#57544c;--cds-chart-grid:#e9e6df;--cds-chart-axis:#bdb9ae;--cds-chart-reference:#7a766b;--cds-chart-status-critical:#c63a30;
+  --cds-surface-popover:#ffffff;--cds-border:#d9d6cd;--cds-shadow-popover:0 4px 16px rgba(0,0,0,.18);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --color-fg:#ecebe6;--color-fg-muted:#a5a298;--color-bg:#1a1917;--color-panel:#22211e;--color-border-line:#3a3833;
+    --color-ok:#4cc38a;--color-warn:#e0b23e;--color-bad:#f0706a;
+    --cds-text-secondary:#b9b6ac;--cds-chart-grid:#2c2a26;--cds-chart-axis:#55524b;--cds-chart-reference:#8f8b80;--cds-chart-status-critical:#f0706a;
+    --cds-surface-popover:#2a2926;--cds-border:#44413b;--cds-shadow-popover:0 4px 16px rgba(0,0,0,.5);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font:14px/1.45 var(--font-anthropic-sans)}
+#dash-root{max-width:1240px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.dash-select{font:inherit;padding:6px 10px;border:1px solid var(--cds-border);border-radius:6px;background:var(--color-bg);color:var(--color-fg)}
+.dash-skeleton{animation:jk-denyut 1.4s ease-in-out infinite}
+@keyframes jk-denyut{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.dash-skeleton{animation:none}}
+button,input,select,textarea{font:inherit}
+
+/* gerbang kata sandi dan galat muat */
+.jk-gerbang{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--color-bg) 92%,transparent);backdrop-filter:blur(4px)}
+.jk-gerbang-kartu{display:grid;gap:12px;width:min(100%,22rem);padding:20px;border:1px solid var(--cds-border);border-radius:10px;background:var(--color-panel);box-shadow:var(--cds-shadow-popover)}
+.jk-gerbang-kartu h2{margin:0;font-family:var(--font-anthropic-serif);font-weight:400;font-size:20px}
+.jk-gerbang-kartu p{margin:0;color:var(--color-fg-muted)}
+.jk-galatmuat{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;max-width:calc(100% - 32px);padding:10px 14px;border:1px solid var(--color-bad);border-radius:8px;background:var(--color-panel);box-shadow:var(--cds-shadow-popover)}
+
+/* masuk sebagai editor */
+.jk-login{display:grid;grid-template-columns:minmax(0,18rem) auto;gap:10px;align-items:end;justify-content:start}
+.jk-login .jk-pesan{grid-column:1/-1}
+@media (max-width:480px){.jk-login{grid-template-columns:1fr}}
+.jk-link{font:inherit;padding:0;border:0;background:none;color:var(--color-fg);text-decoration:underline;cursor:pointer}
+@media print{.jk-gerbang,.jk-galatmuat{display:none!important}}

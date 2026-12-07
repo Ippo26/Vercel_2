@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<title>Monitoring Kinerja Toko J399</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1a17'/%3E%3Cpath d='M7 22l6-7 5 4 7-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="dash-root">
+<div class="jk-app">
+
+  <header class="jk-top">
+    <h1 class="jk-h1">Monitoring Kinerja Toko J399 Informa Kendari</h1>
+    <p class="jk-lead"><span data-draw="lead" class="dash-skeleton">—</span></p>
+    <div class="jk-nav">
+      <div class="jk-tabs" role="tablist" aria-label="Tingkat pemantauan">
+        <button type="button" class="jk-tab" role="tab" data-tab="toko" aria-selected="true">Toko</button>
+        <button type="button" class="jk-tab" role="tab" data-tab="dept" aria-selected="false">Dept</button>
+        <button type="button" class="jk-tab" role="tab" data-tab="team" aria-selected="false">Team</button>
+        <button type="button" class="jk-tab" role="tab" data-tab="input" aria-selected="false">Input Data</button>
+      </div>
+      <label class="jk-periode" id="jk-periode">Periode
+        <select class="dash-select" data-draw="bulan" aria-label="Periode" data-source="kpi_bulanan"></select>
+      </label>
+    </div>
+  </header>
+
+  <!-- ===================== TOKO ===================== -->
+  <section class="jk-view" data-view="toko" id="toko" aria-label="Kinerja Toko">
+    <div>
+      <h2 class="jk-h2">Rapor enam KPI</h2>
+      <p class="jk-note">Hijau: 100% target atau lebih. Kuning: 90–99%. Merah: di bawah 90%. Bila datanya belum ada di periode terpilih, yang tampil adalah data terakhir yang tersedia.</p>
+    </div>
+
+    <div class="jk-rapor">
+      <article class="jk-kpi">
+        <div><h3>Achievement store</h3><p>Omzet aktual ÷ target omzet bulan itu.</p></div>
+        <div class="jk-kb dash-skeleton" data-draw="kpi-omzet" data-source="kpi_bulanan">—</div>
+      </article>
+      <article class="jk-kpi">
+        <div><h3>Furniture Protection</h3><p>Qty FP terjual ÷ target qty FP.</p></div>
+        <div class="jk-kb dash-skeleton" data-draw="kpi-fp" data-source="kpi_bulanan">—</div>
+      </article>
+      <article class="jk-kpi">
+        <div><h3>Commercial service</h3><p>Comser aktual ÷ target Comser.</p></div>
+        <div class="jk-kb dash-skeleton" data-draw="kpi-comser" data-source="kpi_bulanan">—</div>
+      </article>
+      <article class="jk-kpi">
+        <div><h3>Kesejahteraan team</h3><p>Karyawan SMT yang mencapai target bulanannya ÷ total SMT.</p></div>
+        <div class="jk-kb dash-skeleton" data-draw="kpi-tim" data-source="kpi_bulanan">—</div>
+      </article>
+      <article class="jk-kpi">
+        <div><h3>Produktivitas space</h3><p>Omzet ÷ luasan store (m²).</p></div>
+        <div class="jk-kb dash-skeleton" data-draw="kpi-ruang" data-source="kpi_bulanan">—</div>
+      </article>
+      <article class="jk-kpi">
+        <div><h3>Deadstock</h3><p>Persentase deadstock (kolom DEAD STOCK di YTD Store). Makin rendah makin baik.</p></div>
+        <div class="jk-kb dash-skeleton" data-draw="kpi-dead" data-source="kpi_bulanan">—</div>
+      </article>
+    </div>
+
+    <h2 class="jk-h2">Tren bulanan</h2>
+    <div class="jk-grid2">
+      <figure class="jk-fig">
+        <figcaption>Omzet vs target <span class="jk-capsub">Rp miliar. Angka di atas batang = omzet aktual bulan itu. Klik satu bulan untuk memilihnya.</span></figcaption>
+        <div class="jk-legend">
+          <span class="jk-lg jk-lg0">Batang: aktual, mencapai target</span>
+          <span class="jk-lg jk-lgbad">Batang: aktual, di bawah target</span>
+          <span class="jk-lg jk-lgtgt">Garis hitam: target bulan itu</span>
+          <span class="jk-lg jk-lg1 jk-lgline">Garis putus-putus: aktual tahun lalu</span>
+        </div>
+        <div class="jk-plot dash-skeleton" data-draw="chart-omzet" data-source="kpi_bulanan"></div>
+      </figure>
+
+      <figure class="jk-fig">
+        <figcaption>Pencapaian target <span class="jk-capsub">% dari target; garis putus-putus = 100%. Angka di kanan = nilai tiap garis pada bulan terpilih.</span></figcaption>
+        <div class="jk-legend">
+          <span class="jk-lg jk-lg0 jk-lgline">Omzet</span>
+          <span class="jk-lg jk-lg1 jk-lgline">Furniture Protection</span>
+          <span class="jk-lg jk-lg2 jk-lgline">Comser</span>
+        </div>
+        <div class="jk-plot dash-skeleton" data-draw="chart-capai" data-source="kpi_bulanan"></div>
+      </figure>
+
+      <figure class="jk-fig">
+        <figcaption>Produktivitas space <span class="jk-capsub">Rp juta per m². Angka di atas batang = omzet ÷ luasan bulan itu. Batang pudar: luasan diasumsikan sama dengan bulan sebelumnya.</span></figcaption>
+        <div class="jk-plot dash-skeleton" data-draw="chart-ruang" data-source="kpi_bulanan"></div>
+      </figure>
+
+      <figure class="jk-fig">
+        <figcaption>Deadstock <span class="jk-capsub">Persen deadstock. Angka di tiap titik = deadstock bulan itu; data tersedia sampai bulan terakhir yang terisi.</span></figcaption>
+        <div class="jk-plot dash-skeleton" data-draw="chart-dead" data-source="kpi_bulanan"></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== DEPT ===================== -->
+  <section class="jk-view" data-view="dept" id="dept" aria-label="Kinerja Dept" hidden>
+    <div class="jk-strip">
+      <div><span class="k">Dept mencapai target</span><b data-draw="dept-capai" class="dash-skeleton">—</b></div>
+      <div><span class="k">Capaian gabungan Dept</span><b data-draw="dept-pct" class="dash-skeleton">—</b></div>
+      <div><span class="k">Total aktual Dept</span><b data-draw="dept-aktual" class="dash-skeleton">—</b></div>
+      <div><span class="k">Gap terbesar</span><b data-draw="dept-gap" class="dash-skeleton">—</b></div>
+    </div>
+
+    <p class="jk-note">Total Dept tidak sama dengan omzet toko: tidak semua penjualan masuk ke Dept, dan data Dept bulan berjalan (November) tampaknya belum sebulan penuh. Lihat catatan di bagian bawah.</p>
+
+    <figure class="jk-fig">
+      <figcaption>Capaian per Dept <span class="jk-capsub">% dari target, diurutkan dari tertinggi. Angka di kanan = persen capaian; garis putus-putus = 100%. Batang dipotong di 200%.</span></figcaption>
+      <div class="jk-legend">
+        <span class="jk-lg jk-lgok">100% atau lebih</span>
+        <span class="jk-lg jk-lgwarn">90–99%</span>
+        <span class="jk-lg jk-lgbad">Di bawah 90%</span>
+      </div>
+      <div class="jk-plot jk-tall dash-skeleton" data-draw="dept-bar" data-source="dept_capai"></div>
+    </figure>
+
+    <div>
+      <h2 class="jk-h2">Rincian per Dept</h2>
+      <p class="jk-note">Diurutkan dari selisih (gap) terbesar di bawah target. Target dan aktual dalam Rupiah.</p>
+    </div>
+    <div class="jk-scroll">
+      <table class="jk-tbl" data-source="dept_capai" data-row-key="bulan_no,kode">
+        <thead>
+          <tr>
+            <th data-field="kode">Kode</th>
+            <th>Dept</th>
+            <th data-field="zona">Zona</th>
+            <th data-field="pic">PIC</th>
+            <th class="n" data-field="target">Target</th>
+            <th class="n" data-field="actual">Aktual</th>
+            <th class="n" data-field="pct">%</th>
+            <th class="n" data-field="gap">Gap</th>
+          </tr>
+        </thead>
+        <tbody data-draw="dept-body"></tbody>
+      </table>
+    </div>
+    <p class="jk-note dash-skeleton" data-draw="dept-master" data-source="master_dept dept_capai">—</p>
+  </section>
+
+  <!-- ===================== TEAM ===================== -->
+  <section class="jk-view" data-view="team" id="team" aria-label="Kinerja Team" hidden>
+    <div class="jk-strip">
+      <div><span class="k">Jumlah sales (SMT)</span><b data-draw="team-n" class="dash-skeleton">—</b></div>
+      <div><span class="k">Sudah capai 100% target</span><b data-draw="team-capai" class="dash-skeleton">—</b></div>
+      <div><span class="k">Di atas pace hari berjalan</span><b data-draw="team-atas" class="dash-skeleton">—</b></div>
+      <div><span class="k">ACV total vs target</span><b data-draw="team-acv" class="dash-skeleton">—</b></div>
+    </div>
+
+    <figure class="jk-fig">
+      <figcaption>Pencapaian target per orang <span class="jk-capsub">ACV ÷ target pribadi pada periode berjalan. Angka di kanan = persen capaian. Garis tegas = pace hari berjalan (SMTD), putus-putus = 100%.</span></figcaption>
+      <div class="jk-legend">
+        <span class="jk-lg jk-lgok">Di atas pace</span>
+        <span class="jk-lg jk-lgwarn">70–99% dari pace</span>
+        <span class="jk-lg jk-lgbad">Di bawah 70% pace</span>
+      </div>
+      <div class="jk-plot jk-tall dash-skeleton" data-draw="team-bar" data-source="team_capai"></div>
+    </figure>
+
+    <figure class="jk-fig">
+      <figcaption>Karyawan yang capai target, per bulan <span class="jk-capsub">Tinggi batang = % karyawan SMT yang mencapai target bulanan. Angka di atas batang = jumlah orang yang capai (dari total SMT bila ruang cukup).</span></figcaption>
+      <div class="jk-plot dash-skeleton" data-draw="team-trend" data-source="kpi_bulanan"></div>
+    </figure>
+
+    <div>
+      <h2 class="jk-h2">Rincian per orang</h2>
+      <p class="jk-note">Diurutkan dari pencapaian tertinggi. FP = qty Furniture Protection, Comser dalam Rupiah.</p>
+    </div>
+    <div class="jk-scroll">
+      <table class="jk-tbl" data-source="team_capai" data-row-key="nik">
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th data-field="nik">NIK</th>
+            <th class="n" data-field="target">Target</th>
+            <th class="n" data-field="acv">ACV</th>
+            <th class="n" data-field="pct">%</th>
+            <th class="n" data-field="vs_pace">vs pace</th>
+            <th class="n" data-field="fp">FP</th>
+            <th class="n" data-field="comser">Comser</th>
+            <th class="n" data-field="point_weekly">Poin mingguan</th>
+          </tr>
+        </thead>
+        <tbody data-draw="team-body"></tbody>
+      </table>
+    </div>
+    <p class="jk-note dash-skeleton" data-draw="team-master" data-source="master_smt team_capai">—</p>
+  </section>
+
+  <!-- ===================== INPUT DATA ===================== -->
+  <section class="jk-view" data-view="input" id="input" aria-label="Input Data" hidden>
+    <div>
+      <h2 class="jk-h2">Input data</h2>
+      <p class="jk-note">Angka dashboard dibaca dari data yang tersimpan di sini. Ubah satu per satu lewat formulir, atau unggah file CSV bila datanya banyak. Menyimpan butuh kata sandi editor; siapa pun yang bisa membuka dashboard ini tetap bisa melihat dan mengunduh datanya.</p>
+    </div>
+    <p class="jk-pesan jk-pesan-info" id="in-readonly" role="status" hidden>Formulir dikunci karena Anda belum masuk sebagai editor. Data tetap bisa dilihat dan diunduh.</p>
+
+    <p class="jk-note" id="jk-edit-status" role="status" hidden></p>
+    <form class="jk-login" id="jk-login" novalidate hidden>
+      <label class="jk-fld"><span>Kata sandi editor</span><input class="jk-input" type="password" name="sandi" autocomplete="current-password"></label>
+      <button type="submit" class="jk-btn jk-btn-main">Masuk sebagai editor</button>
+      <p class="jk-pesan jk-pesan-err" id="jk-login-pesan" role="alert" hidden></p>
+    </form>
+    <p class="jk-note" id="jk-editor-aktif" hidden>Anda masuk sebagai editor di peramban ini. <button type="button" class="jk-link" id="jk-keluar">Keluar</button></p>
+
+    <div class="jk-subtabs" role="tablist" aria-label="Jenis data">
+      <button type="button" class="jk-sub" role="tab" data-masuk="toko" aria-selected="true">Toko per bulan</button>
+      <button type="button" class="jk-sub" role="tab" data-masuk="dept" aria-selected="false">Dept per bulan</button>
+      <button type="button" class="jk-sub" role="tab" data-masuk="team" aria-selected="false">Team (SMT)</button>
+    </div>
+
+    <div class="jk-sv" data-sv="toko">
+      <form class="jk-form" data-form="toko" novalidate>
+        <fieldset class="jk-fs" data-fs>
+          <legend class="jk-h3">Isi atau ubah data satu bulan</legend>
+          <p class="jk-note">Pilih bulan; bila datanya sudah ada, formulir terisi otomatis. Kolom yang dikosongkan disimpan kosong. Angka boleh ditulis 7110000000 atau 7.110.000.000, desimal dengan koma.</p>
+          <div class="jk-fields">
+            <label class="jk-fld"><span>Bulan</span><select class="jk-input" name="bulan" aria-label="Bulan"><option value="1">Januari</option><option value="2">Februari</option><option value="3">Maret</option><option value="4">April</option><option value="5">Mei</option><option value="6">Juni</option><option value="7">Juli</option><option value="8">Agustus</option><option value="9">September</option><option value="10">Oktober</option><option value="11" selected>November</option><option value="12">Desember</option></select></label>
+            <label class="jk-fld"><span>Target omzet (Rp)</span><input class="jk-input" type="text" name="target" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="mis. 7110000000"></label>
+            <label class="jk-fld"><span>Omzet aktual (Rp)</span><input class="jk-input" type="text" name="actual" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="mis. 7110000000"></label>
+            <label class="jk-fld"><span>Omzet tahun lalu (Rp)</span><input class="jk-input" type="text" name="actual_ly" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="mis. 5676269838"></label>
+            <label class="jk-fld"><span>Target Furniture Protection (qty)</span><input class="jk-input" type="text" name="target_fp" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="mis. 1400"></label>
+            <label class="jk-fld"><span>FP terjual (qty)</span><input class="jk-input" type="text" name="actual_fp" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="mis. 1432"></label>
+            <label class="jk-fld"><span>Target Comser (Rp)</span><input class="jk-input" type="text" name="target_comser" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="mis. 10034400"></label>
+            <label class="jk-fld"><span>Comser aktual (Rp)</span><input class="jk-input" type="text" name="actual_comser" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="mis. 10260357"></label>
+            <label class="jk-fld"><span>Karyawan capai target (orang)</span><input class="jk-input" type="text" name="smt_capai" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="mis. 30"></label>
+            <label class="jk-fld"><span>Total karyawan SMT (orang)</span><input class="jk-input" type="text" name="smt_total" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="mis. 33"></label>
+            <label class="jk-fld"><span>Luasan store (m²)</span><input class="jk-input" type="text" name="luasan" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="mis. 5379,83"><small>Desimal pakai koma.</small></label>
+            <label class="jk-fld"><span>Deadstock (%)</span><input class="jk-input" type="text" name="dead_stock_pct" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="mis. 22,8"><small>Angka persen, 0 sampai 100.</small></label>
+            <label class="jk-fld jk-fld-cek"><input type="checkbox" name="luasan_asumsi"><span>Luasan bulan ini perkiraan (sama dengan bulan sebelumnya)</span></label>
+            <label class="jk-fld jk-fld-wide"><span>Catatan</span><input class="jk-input" type="text" name="catatan" inputmode="text" autocomplete="off" spellcheck="false" placeholder=""></label>
+          </div>
+          <div class="jk-aksi">
+            <button type="submit" class="jk-btn jk-btn-main">Simpan bulan ini</button>
+            <button type="button" class="jk-btn" data-aksi="kosongkan" data-jenis="toko">Kosongkan formulir</button>
+          </div>
+        </fieldset>
+        <p class="jk-pesan" data-draw="in-pesan" data-untuk="toko" role="status"></p>
+      </form>
+
+      <div class="jk-box">
+        <h3 class="jk-h3">Data tersimpan</h3>
+        <p class="jk-note">Satu baris per bulan. Pilih Ubah untuk memasukkan bulan itu ke formulir.</p>
+        <div class="jk-scroll">
+          <table class="jk-tbl" data-source="toko_bulanan">
+            <thead><tr><th>Bulan</th><th class="n">Target</th><th class="n">Aktual</th><th class="n">FP (aktual / target)</th><th class="n">Karyawan capai / total</th><th class="n">Deadstock</th><th class="n"><span class="jk-sr">Aksi</span></th></tr></thead>
+            <tbody data-draw="in-toko-tabel" data-source="toko_bulanan"></tbody>
+          </table>
+        </div>
+      </div>
+
+    <div class="jk-io">
+      <h3 class="jk-h3">Data banyak? Pakai file CSV</h3>
+      <p class="jk-note">Unduh data yang sudah ada, ubah di Excel atau Google Sheets, lalu unggah lagi. Satu baris = satu bulan. Bulan yang sudah ada diperbarui, bulan yang belum ada ditambahkan. Pada baris yang sudah ada, hanya kolom yang terisi di file yang menimpa data lama; kolom yang dikosongkan dibiarkan. Semua baris diperiksa dulu, dan bila ada satu yang salah tidak ada yang disimpan.</p>
+      <div class="jk-aksi">
+        <label class="jk-fld jk-fld-kecil"><span>Pemisah kolom file</span>
+          <select class="jk-input" data-pemisah="toko" aria-label="Pemisah kolom file Toko per bulan">
+            <option value=";">Titik koma (Excel Indonesia)</option>
+            <option value=",">Koma (Google Sheets, Excel bahasa Inggris)</option>
+          </select></label>
+        <button type="button" class="jk-btn" data-aksi="unduh" data-jenis="toko">Unduh data saat ini</button>
+        <button type="button" class="jk-btn" data-aksi="template" data-jenis="toko">Unduh template kosong</button>
+      </div>
+      <fieldset class="jk-fs" data-fs>
+        <label class="jk-fld jk-fld-wide"><span>Pilih file CSV</span>
+          <input class="jk-input" type="file" accept=".csv,text/csv,text/plain" data-berkas="toko"></label>
+        <label class="jk-fld jk-fld-wide"><span>Atau tempel isi CSV di sini</span>
+          <textarea class="jk-input jk-area" rows="5" spellcheck="false" data-tempel="toko" placeholder="Baris pertama berisi nama kolom"></textarea></label>
+        <div class="jk-aksi">
+          <button type="button" class="jk-btn" data-aksi="periksa" data-jenis="toko">Periksa file</button>
+          <button type="button" class="jk-btn jk-btn-main" data-aksi="simpan-impor" data-jenis="toko" disabled>Simpan ke dashboard</button>
+          <button type="button" class="jk-btn" data-aksi="bersih" data-jenis="toko">Bersihkan</button>
+        </div>
+      </fieldset>
+      <p class="jk-pesan" data-draw="in-pesan" data-untuk="toko-csv" role="status"></p>
+      <div data-draw="in-pratinjau" data-untuk="toko"></div>
+      <details class="jk-catatan">
+        <summary>Format kolom file Toko per bulan</summary>
+        <p>Baris pertama harus berisi nama kolom (urutan bebas, kolom yang tidak dikenal diabaikan). Angka boleh ditulis <code>7110000000</code>, <code>7.110.000.000</code> atau <code>7,110,000,000</code>; desimal dengan koma (<code>22,8</code>) atau titik (<code>22.8</code>). Awalan "Rp" dan tanda % boleh ada. Catatan: angka seperti <code>5.379</code> dibaca sebagai 5379 (titik ribuan), jadi tulis desimal dengan koma. Pada kolom Rupiah dan jumlah, <code>250,000</code> dibaca 250000 (koma ribuan).</p>
+        <div class="jk-scroll"><table class="jk-tbl"><thead><tr><th>Kolom</th><th>Wajib?</th><th>Isi</th><th>Contoh</th></tr></thead><tbody><tr><td><code>bulan</code></td><td>wajib</td><td>1 sampai 12, atau nama bulan (Nov, November)</td><td>11</td></tr><tr><td><code>target, actual, actual_ly</code></td><td></td><td>Rupiah penuh</td><td>7110000000</td></tr><tr><td><code>target_fp, actual_fp</code></td><td></td><td>Qty, bilangan bulat</td><td>1432</td></tr><tr><td><code>target_comser, actual_comser</code></td><td></td><td>Rupiah penuh</td><td>10260357</td></tr><tr><td><code>smt_capai, smt_total</code></td><td></td><td>Orang. smt_capai tidak boleh lebih besar dari smt_total</td><td>30</td></tr><tr><td><code>luasan</code></td><td></td><td>Meter persegi, desimal pakai koma atau titik</td><td>5379,83</td></tr><tr><td><code>luasan_asumsi</code></td><td></td><td>ya atau tidak</td><td>tidak</td></tr><tr><td><code>dead_stock_pct</code></td><td></td><td>Persen 0 sampai 100 (bukan pecahan)</td><td>22,8</td></tr><tr><td><code>catatan</code></td><td></td><td>Teks bebas, maksimal 200 huruf</td><td></td></tr></tbody></table></div>
+      </details>
+    </div>
+    </div>
+
+    <div class="jk-sv" data-sv="dept" hidden>
+      <form class="jk-form" data-form="dept" novalidate>
+        <fieldset class="jk-fs" data-fs>
+          <legend class="jk-h3">Isi atau ubah satu Dept</legend>
+          <p class="jk-note">Pilih bulan dan isi kode Dept. Bila kombinasi itu sudah ada, formulir terisi otomatis; bila belum, nama, zona, dan PIC diambil dari bulan lain yang pernah diisi. Dept baru boleh ditambahkan dengan kode baru.</p>
+          <div class="jk-fields">
+            <label class="jk-fld"><span>Bulan</span><select class="jk-input" name="bulan" aria-label="Bulan"><option value="1">Januari</option><option value="2">Februari</option><option value="3">Maret</option><option value="4">April</option><option value="5">Mei</option><option value="6">Juni</option><option value="7">Juli</option><option value="8">Agustus</option><option value="9">September</option><option value="10">Oktober</option><option value="11" selected>November</option><option value="12">Desember</option></select></label>
+            <label class="jk-fld"><span>Kode Dept</span><input class="jk-input" type="text" name="kode" inputmode="text" autocomplete="off" spellcheck="false" placeholder="mis. BA"><small>Huruf besar; dicocokkan dengan daftar Dept.</small></label>
+            <label class="jk-fld"><span>Nama Dept</span><input class="jk-input" type="text" name="nama" inputmode="text" autocomplete="off" spellcheck="false" placeholder="mis. Sofa &amp; Chair"></label>
+            <label class="jk-fld"><span>Zona</span><input class="jk-input" type="text" name="zona" inputmode="text" autocomplete="off" spellcheck="false" placeholder="mis. Home Living"></label>
+            <label class="jk-fld"><span>PIC</span><input class="jk-input" type="text" name="pic" inputmode="text" autocomplete="off" spellcheck="false" placeholder="mis. Pak Muslim"></label>
+            <label class="jk-fld"><span>Target (Rp)</span><input class="jk-input" type="text" name="target" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="mis. 1008000000"></label>
+            <label class="jk-fld"><span>Aktual (Rp)</span><input class="jk-input" type="text" name="actual" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="mis. 1189342135"></label>
+          </div>
+          <div class="jk-aksi">
+            <button type="submit" class="jk-btn jk-btn-main">Simpan Dept ini</button>
+            <button type="button" class="jk-btn" data-aksi="kosongkan" data-jenis="dept">Kosongkan formulir</button>
+          </div>
+        </fieldset>
+        <p class="jk-pesan" data-draw="in-pesan" data-untuk="dept" role="status"></p>
+      </form>
+
+      <div class="jk-box">
+        <h3 class="jk-h3">Data tersimpan</h3>
+        <p class="jk-note">Menampilkan Dept pada bulan yang dipilih di formulir. Hapus meminta konfirmasi sekali lagi.</p>
+        <p class="jk-pesan" data-draw="in-pesan" data-untuk="dept-tabel" role="status"></p>
+        <div class="jk-scroll">
+          <table class="jk-tbl" data-source="dept_bulanan">
+            <thead><tr><th>Kode</th><th>Dept</th><th>Zona</th><th>PIC</th><th class="n">Target</th><th class="n">Aktual</th><th class="n"><span class="jk-sr">Aksi</span></th></tr></thead>
+            <tbody data-draw="in-dept-tabel" data-source="dept_bulanan kpi_bulanan"></tbody>
+          </table>
+        </div>
+      </div>
+
+    <div class="jk-io">
+      <h3 class="jk-h3">Data banyak? Pakai file CSV</h3>
+      <p class="jk-note">Unduh data yang sudah ada, ubah di Excel atau Google Sheets, lalu unggah lagi. Satu baris = satu Dept dalam satu bulan (kunci: bulan + kode). Pada baris yang sudah ada, hanya kolom yang terisi di file yang menimpa data lama; kolom yang dikosongkan dibiarkan. Semua baris diperiksa dulu, dan bila ada satu yang salah tidak ada yang disimpan.</p>
+      <div class="jk-aksi">
+        <label class="jk-fld jk-fld-kecil"><span>Pemisah kolom file</span>
+          <select class="jk-input" data-pemisah="dept" aria-label="Pemisah kolom file Dept per bulan">
+            <option value=";">Titik koma (Excel Indonesia)</option>
+            <option value=",">Koma (Google Sheets, Excel bahasa Inggris)</option>
+          </select></label>
+        <button type="button" class="jk-btn" data-aksi="unduh" data-jenis="dept">Unduh data saat ini</button>
+        <button type="button" class="jk-btn" data-aksi="template" data-jenis="dept">Unduh template kosong</button>
+      </div>
+      <fieldset class="jk-fs" data-fs>
+        <label class="jk-fld jk-fld-wide"><span>Pilih file CSV</span>
+          <input class="jk-input" type="file" accept=".csv,text/csv,text/plain" data-berkas="dept"></label>
+        <label class="jk-fld jk-fld-wide"><span>Atau tempel isi CSV di sini</span>
+          <textarea class="jk-input jk-area" rows="5" spellcheck="false" data-tempel="dept" placeholder="Baris pertama berisi nama kolom"></textarea></label>
+        <div class="jk-aksi">
+          <button type="button" class="jk-btn" data-aksi="periksa" data-jenis="dept">Periksa file</button>
+          <button type="button" class="jk-btn jk-btn-main" data-aksi="simpan-impor" data-jenis="dept" disabled>Simpan ke dashboard</button>
+          <button type="button" class="jk-btn" data-aksi="bersih" data-jenis="dept">Bersihkan</button>
+        </div>
+      </fieldset>
+      <p class="jk-pesan" data-draw="in-pesan" data-untuk="dept-csv" role="status"></p>
+      <div data-draw="in-pratinjau" data-untuk="dept"></div>
+      <details class="jk-catatan">
+        <summary>Format kolom file Dept per bulan</summary>
+        <p>Baris pertama harus berisi nama kolom (urutan bebas, kolom yang tidak dikenal diabaikan). Angka boleh ditulis <code>7110000000</code>, <code>7.110.000.000</code> atau <code>7,110,000,000</code>; desimal dengan koma (<code>22,8</code>) atau titik (<code>22.8</code>). Awalan "Rp" dan tanda % boleh ada. Catatan: angka seperti <code>5.379</code> dibaca sebagai 5379 (titik ribuan), jadi tulis desimal dengan koma. Pada kolom Rupiah dan jumlah, <code>250,000</code> dibaca 250000 (koma ribuan).</p>
+        <div class="jk-scroll"><table class="jk-tbl"><thead><tr><th>Kolom</th><th>Wajib?</th><th>Isi</th><th>Contoh</th></tr></thead><tbody><tr><td><code>bulan</code></td><td>wajib</td><td>1 sampai 12, atau nama bulan</td><td>11</td></tr><tr><td><code>kode</code></td><td>wajib</td><td>Kode Dept, huruf dan angka</td><td>BA</td></tr><tr><td><code>nama</code></td><td>wajib untuk baris baru</td><td>Nama Dept</td><td>Sofa &amp; Chair</td></tr><tr><td><code>zona, pic</code></td><td></td><td>Teks bebas</td><td>Home Living</td></tr><tr><td><code>target, actual</code></td><td>wajib untuk baris baru</td><td>Rupiah penuh</td><td>1008000000</td></tr></tbody></table></div>
+      </details>
+    </div>
+    </div>
+
+    <div class="jk-sv" data-sv="team" hidden>
+      <form class="jk-form" data-form="team" novalidate>
+        <fieldset class="jk-fs" data-fs>
+          <legend class="jk-h3">Isi atau ubah satu orang</legend>
+          <p class="jk-note">Isi NIK; bila sudah ada, formulir terisi otomatis. Data team berupa satu catatan per orang untuk periode berjalan, jadi menyimpan NIK yang sama menggantikan catatan sebelumnya.</p>
+          <div class="jk-fields">
+            <label class="jk-fld"><span>NIK</span><input class="jk-input" type="text" name="nik" inputmode="text" autocomplete="off" spellcheck="false" placeholder="mis. 195028"><small>Bila NIK sudah ada, formulir terisi otomatis.</small></label>
+            <label class="jk-fld"><span>Nama</span><input class="jk-input" type="text" name="nama" inputmode="text" autocomplete="off" spellcheck="false" placeholder=""></label>
+            <label class="jk-fld"><span>Target pribadi (Rp)</span><input class="jk-input" type="text" name="target" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="mis. 421530000"></label>
+            <label class="jk-fld"><span>ACV (Rp)</span><input class="jk-input" type="text" name="acv" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="mis. 264053605"></label>
+            <label class="jk-fld"><span>Pace hari berjalan (%)</span><input class="jk-input" type="text" name="smtd_pct" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="mis. 23"><small>Persen target yang seharusnya sudah tercapai hari ini.</small></label>
+            <label class="jk-fld"><span>Target Furniture (Rp)</span><input class="jk-input" type="text" name="target_furni" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="mis. 337224000"></label>
+            <label class="jk-fld"><span>ACV Furniture (Rp)</span><input class="jk-input" type="text" name="acv_furni" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="mis. 251562252"></label>
+            <label class="jk-fld"><span>Target Accessories (Rp)</span><input class="jk-input" type="text" name="target_acc" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="mis. 84306000"></label>
+            <label class="jk-fld"><span>ACV Accessories (Rp)</span><input class="jk-input" type="text" name="acv_acc" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="mis. 11100001"></label>
+            <label class="jk-fld"><span>FP (qty)</span><input class="jk-input" type="text" name="fp" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="mis. 11"></label>
+            <label class="jk-fld"><span>Comser (Rp)</span><input class="jk-input" type="text" name="comser" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="mis. 0"></label>
+            <label class="jk-fld"><span>Inhome (qty)</span><input class="jk-input" type="text" name="inhome" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="mis. 0"></label>
+            <label class="jk-fld"><span>Poin mingguan</span><input class="jk-input" type="text" name="point_weekly" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="mis. 5"></label>
+            <label class="jk-fld"><span>Tanggal data</span><input class="jk-input" type="text" name="periode" inputmode="text" autocomplete="off" spellcheck="false" placeholder="mis. 2026-11-25"><small>Boleh kosong. Format 2026-11-25 atau 25/11/2026.</small></label>
+          </div>
+          <div class="jk-aksi">
+            <button type="submit" class="jk-btn jk-btn-main">Simpan orang ini</button>
+            <button type="button" class="jk-btn" data-aksi="kosongkan" data-jenis="team">Kosongkan formulir</button>
+          </div>
+        </fieldset>
+        <p class="jk-pesan" data-draw="in-pesan" data-untuk="team" role="status"></p>
+      </form>
+
+      <div class="jk-box">
+        <h3 class="jk-h3">Data tersimpan</h3>
+        <p class="jk-note">Satu baris per orang. Hapus meminta konfirmasi sekali lagi.</p>
+        <p class="jk-pesan" data-draw="in-pesan" data-untuk="team-tabel" role="status"></p>
+        <div class="jk-scroll">
+          <table class="jk-tbl" data-source="team_smt">
+            <thead><tr><th>Nama</th><th>NIK</th><th class="n">Target</th><th class="n">ACV</th><th class="n">Pace</th><th>Tanggal data</th><th class="n"><span class="jk-sr">Aksi</span></th></tr></thead>
+            <tbody data-draw="in-team-tabel" data-source="team_smt"></tbody>
+          </table>
+        </div>
+      </div>
+
+    <div class="jk-io">
+      <h3 class="jk-h3">Data banyak? Pakai file CSV</h3>
+      <p class="jk-note">Unduh data yang sudah ada, ubah di Excel atau Google Sheets, lalu unggah lagi. Satu baris = satu orang (kunci: NIK). Pada baris yang sudah ada, hanya kolom yang terisi di file yang menimpa data lama; kolom yang dikosongkan dibiarkan. Semua baris diperiksa dulu, dan bila ada satu yang salah tidak ada yang disimpan.</p>
+      <div class="jk-aksi">
+        <label class="jk-fld jk-fld-kecil"><span>Pemisah kolom file</span>
+          <select class="jk-input" data-pemisah="team" aria-label="Pemisah kolom file Team (SMT)">
+            <option value=";">Titik koma (Excel Indonesia)</option>
+            <option value=",">Koma (Google Sheets, Excel bahasa Inggris)</option>
+          </select></label>
+        <button type="button" class="jk-btn" data-aksi="unduh" data-jenis="team">Unduh data saat ini</button>
+        <button type="button" class="jk-btn" data-aksi="template" data-jenis="team">Unduh template kosong</button>
+      </div>
+      <fieldset class="jk-fs" data-fs>
+        <label class="jk-fld jk-fld-wide"><span>Pilih file CSV</span>
+          <input class="jk-input" type="file" accept=".csv,text/csv,text/plain" data-berkas="team"></label>
+        <label class="jk-fld jk-fld-wide"><span>Atau tempel isi CSV di sini</span>
+          <textarea class="jk-input jk-area" rows="5" spellcheck="false" data-tempel="team" placeholder="Baris pertama berisi nama kolom"></textarea></label>
+        <div class="jk-aksi">
+          <button type="button" class="jk-btn" data-aksi="periksa" data-jenis="team">Periksa file</button>
+          <button type="button" class="jk-btn jk-btn-main" data-aksi="simpan-impor" data-jenis="team" disabled>Simpan ke dashboard</button>
+          <button type="button" class="jk-btn" data-aksi="bersih" data-jenis="team">Bersihkan</button>
+        </div>
+      </fieldset>
+      <p class="jk-pesan" data-draw="in-pesan" data-untuk="team-csv" role="status"></p>
+      <div data-draw="in-pratinjau" data-untuk="team"></div>
+      <details class="jk-catatan">
+        <summary>Format kolom file Team (SMT)</summary>
+        <p>Baris pertama harus berisi nama kolom (urutan bebas, kolom yang tidak dikenal diabaikan). Angka boleh ditulis <code>7110000000</code>, <code>7.110.000.000</code> atau <code>7,110,000,000</code>; desimal dengan koma (<code>22,8</code>) atau titik (<code>22.8</code>). Awalan "Rp" dan tanda % boleh ada. Catatan: angka seperti <code>5.379</code> dibaca sebagai 5379 (titik ribuan), jadi tulis desimal dengan koma. Pada kolom Rupiah dan jumlah, <code>250,000</code> dibaca 250000 (koma ribuan).</p>
+        <div class="jk-scroll"><table class="jk-tbl"><thead><tr><th>Kolom</th><th>Wajib?</th><th>Isi</th><th>Contoh</th></tr></thead><tbody><tr><td><code>nik</code></td><td>wajib</td><td>Huruf dan angka, 3 sampai 20 karakter</td><td>195028</td></tr><tr><td><code>nama</code></td><td>wajib untuk baris baru</td><td>Nama lengkap</td><td></td></tr><tr><td><code>target, acv</code></td><td>wajib untuk baris baru</td><td>Rupiah penuh</td><td>421530000</td></tr><tr><td><code>smtd_pct</code></td><td>wajib untuk baris baru</td><td>Pace hari berjalan, persen 0 sampai 100</td><td>23</td></tr><tr><td><code>target_furni, acv_furni, target_acc, acv_acc, comser</code></td><td></td><td>Rupiah penuh</td><td>337224000</td></tr><tr><td><code>fp, inhome</code></td><td></td><td>Qty, bilangan bulat</td><td>11</td></tr><tr><td><code>point_weekly</code></td><td></td><td>Angka</td><td>5</td></tr><tr><td><code>periode</code></td><td></td><td>Tanggal data, 2026-11-25 atau 25/11/2026</td><td>2026-11-25</td></tr></tbody></table></div>
+      </details>
+    </div>
+    </div>
+  </section>
+
+  <details class="jk-catatan">
+    <summary>Catatan data dan asumsi</summary>
+    <ul>
+      <li>Sumber angka: data yang tersimpan di database dashboard ini (Redis). Isi awalnya berasal dari file Dashboard_J399.xlsx (sheet YTD Store, Daily Store, Ach Dept, Ytd Dept, SMT), dan bisa diubah lewat tab Input Data. Daftar kode Dept dan roster SMT adalah salinan tab Dept dan SMT dari Google Sheet "Project Claude" per 7 Desember 2026, dipakai hanya untuk mencocokkan; Google Sheet itu tidak diubah. Bila daftar di Sheet berubah, perbarui salinannya di berkas api/_seed.json lalu deploy ulang.</li>
+      <li>Omzet bulanan memakai YTD Store sebagai angka resmi. Total Oktober berbeda antar sheet (Daily Store, YTD Store, Dept), jadi total Dept tidak sama dengan omzet toko.</li>
+      <li>FP dan Comser bulan Oktober dan November tidak terisi di YTD Store, jadi diambil dari Daily Store. November baru sampai tanggal 25, sehingga capaiannya masih berjalan.</li>
+      <li>Data Dept bulan November juga belum sebulan penuh, jadi capaiannya terlihat lebih rendah dari kenyataan akhir bulan.</li>
+      <li>Karyawan capai target hanya terisi Januari–September. Deadstock hanya terisi Januari–Agustus. Bulan yang kosong tidak diisi perkiraan.</li>
+      <li>Luasan store 5.379,83 m² dari YTD Store. Untuk Oktober–Desember kolom luasan kosong, dan dipakai angka yang sama (asumsi).</li>
+      <li>Sheet SMT tidak mencantumkan tanggal. Pace hari berjalan (SMTD) dan target total yang tertera di sheet itu dipakai apa adanya sebagai periode berjalan.</li>
+      <li>Ambang warna (90% dan 100% untuk KPI bertarget, 70% dari pace untuk sales) adalah penetapan saya, bukan aturan dari data. Mudah diubah.</li>
+    </ul>
+  </details>
+</div>
+
+
+</div>
+<noscript>Dashboard ini membutuhkan JavaScript.</noscript>
+<script src="d3.min.js"></script>
+<script src="runtime.js"></script>
+<script src="app.js"></script>
+<script src="input.js"></script>
+</body>
+</html>
